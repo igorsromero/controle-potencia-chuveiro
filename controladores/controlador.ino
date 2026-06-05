@@ -198,16 +198,16 @@ void loop() {
 
         if (temperatureC < tempRef) {
           if (ncp < nct) {
-            ncp += 5;
+            ncp += 1;
             if (ncp > nct) ncp = nct;
-            Serial.println(F("Aumentando potencia (+5)"));
+            Serial.println(F("Aumentando potencia (+1)"));
           }
         } 
         else if (temperatureC > tempRef) {
           if (ncp > 0) {
-            ncp -= 5;
+            ncp -= 1;
             if (ncp < 0) ncp = 0;
-            Serial.println(F("Diminuindo potencia (-5)"));
+            Serial.println(F("Diminuindo potencia (-1)"));
           }
         } 
         else {
